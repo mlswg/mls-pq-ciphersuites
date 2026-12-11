@@ -13,7 +13,7 @@ Expires: 14 June 2027                                   11 December 2026
 
 Abstract
 
-   This document registers new cipher suites for Messaging Layer
+   This specification registers new cipher suites for Messaging Layer
    Security (MLS) based on "post-quantum" algorithms, which are intended
    to be resilient to attack by quantum computers.  These cipher suites
    are constructed using the new Module-Lattice-Based Key-Encapsulation
@@ -103,7 +103,7 @@ Table of Contents
    asymmetric operations such as KEMs and signatures, entirely new
    algorithms are needed.
 
-   In this document, we define cipher suites that use the post-quantum
+   This specification defines cipher suites that use the post-quantum
    secure Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM)
    [MLKEM] together with appropriate symmetric algorithms, and either
    traditional or Module-Lattice-Based Digital Signature Algorithm (ML-
@@ -118,11 +118,11 @@ Table of Contents
 
 2.  Post-quantum KEM Cipher Suites
 
-   Following the pattern of base MLS, we define several variations, to
-   allow for users that prefer to only use NIST-approved cryptography,
-   users that prefer a higher security level, users that prefer a PQ/T
-   hybrid KEM over pure ML-KEM, and users that prefer traditional or PQ
-   signatures.
+   Following the pattern of base MLS, this specification defines several
+   variations, to allow for users that prefer to only use NIST-approved
+   cryptography, users that prefer a higher security level, users that
+   prefer a PQ/T hybrid KEM over pure ML-KEM, and users that prefer
+   traditional or PQ signatures.
 
    These eleven cipher suites fall into five categories as follows:
 
@@ -187,9 +187,9 @@ Table of Contents
    algorithm ML-DSA-44.  ChaCha20-Poly1305 was chosen for acceptable
    performance when implemented entirely in software.
 
-   For all other cipher suites, we use AES256 GCM [GCM] as the AEAD
-   algorithm, and HMAC [RFC2104] with SHA-384 [SHS] as the hash
-   function.
+   All other cipher suites specified in this specication use AES256 GCM
+   [GCM] as the AEAD algorithm, and HMAC [RFC2104] with SHA-384 [SHS] as
+   the hash function.
 
    While many deployment prefer hybrid KEMs, pure PQ KEM cipher suites
    are preferred by some MLS deployments for use with the Amortized PQ
@@ -199,9 +199,9 @@ Table of Contents
 
    ML-KEM uses the SHAKE and SHA-3 algorithms [FIPS202] internally (see
    Section 4.1 of [MLKEM]).  Likewise the three hybrid KEMs
-   [I-D.irtf-cfrg-concrete-hybrid-kems] used in this document use SHAKE
-   as a Pseudo-Random Generator (PRG) and SHA-3 as a Key Derivation
-   Function (KDF) inside the hybrid combiner.
+   [I-D.irtf-cfrg-concrete-hybrid-kems] used in this specication use
+   SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a Key
+   Derivation Function (KDF) inside the hybrid combiner.
 
    MLS extensively uses the two-stage KDF functions Extract and Expand
    defined in Section 4.2 of [I-D.ietf-hpke-hpke] to derive keys in the
@@ -214,9 +214,9 @@ Table of Contents
    suites defined here use the HMAC-based KDF (HKDF) algorithms HKDF-
    SHA384 and HKDF-SHA256 for the KDF functions used inside MLS.
 
-   For the PQ/T hybrid KEMs and the pure ML-KEM HPKE integration, we use
-   the KEMs defined in [I-D.ietf-hpke-pq].  The signature schemes values
-   for ML-DSA-44, ML-DSA-65, and ML-DSA-87 [MLDSA] are defined in
+   The PQ/T hybrid KEMs and the pure ML-KEM HPKE integration use the
+   KEMs defined in [I-D.ietf-hpke-pq].  The signature schemes values for
+   ML-DSA-44, ML-DSA-65, and ML-DSA-87 [MLDSA] are defined in
    [I-D.ietf-tls-mldsa].
 
    For the cipher suites using ML-DSA, the SignaturePublicKey
@@ -234,9 +234,9 @@ Table of Contents
 
 3.1.  MLS Cipher Suites
 
-   This document requests that IANA add the following entries to the
-   "MLS Cipher Suites" registry, replacing "XXXX" with the RFC number
-   assigned to this document:
+   This specification requests that IANA add the following entries to
+   the "MLS Cipher Suites" registry, replacing "XXXX" with the RFC
+   number assigned to this specification:
 
    +======+======================================================+===+=========+
    |Value |Name                                                  |Rec|Reference|
@@ -304,7 +304,7 @@ Table of Contents
 
 4.  Security Considerations
 
-   The first eight cipher suites defined in this document combine a
+   The first eight cipher suites defined in this specification combine a
    post-quantum (or PQ/T hybrid) KEM with a traditional signature
    algorithm.  As such, they are designed to provide confidentiality
    against quantum and classical attacks, but provide authenticity
@@ -321,11 +321,11 @@ Table of Contents
    algorithms.
 
    For security considerations related to the KEMs used in this
-   document, please see the documents that define those KEMs:
+   specification, please see the documents that define those KEMs:
    [I-D.ietf-hpke-pq], [I-D.irtf-cfrg-hybrid-kems], and
    [I-D.irtf-cfrg-concrete-hybrid-kems].  For security considerations
    related to the post-quantum signature algorithms used in this
-   document, please see [I-D.ietf-tls-mldsa] and [RFC9881].
+   specification, please see [I-D.ietf-tls-mldsa] and [RFC9881].
 
 5.  References
 
