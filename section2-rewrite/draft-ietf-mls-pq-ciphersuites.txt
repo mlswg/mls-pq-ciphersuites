@@ -121,7 +121,7 @@ Table of Contents
    Following the pattern of base MLS, this specification defines several
    variations, to allow for users that prefer to only use NIST-approved
    cryptography, users that prefer a higher security level, users that
-   prefer a PQ/T hybrid KEM over pure ML-KEM, and users that prefer
+   prefer a PQ/T hybrid KEM or pure ML-KEM, and users that prefer
    traditional or PQ signatures.
 
    These eleven cipher suites fall into five categories as follows:
