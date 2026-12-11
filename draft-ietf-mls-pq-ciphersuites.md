@@ -91,7 +91,7 @@ These eleven cipher suites fall into five categories as follows:
 - A hybrid KEM "upgrade" for two pre-existing cipher suites at the 128-bit security level, but strengthening the baseline AEAD, HASH, and KDF functions.
     - ML-KEM768 + X25519 KEM, Ed25519 signatures, Non-NIST, 128-bit security
     - ML-KEM768 + P-256 KEM, P-256 signatures, NIST, 128-bit security
-- A hybrid KEM with traditional signature cipher suite, intended for software environments without hardware accelleration available.
+- A hybrid KEM with PQ signature cipher suite, intended for software environments without hardware accelleration available.
     - ML-KEM768 + X25519 KEM, ML-DSA-44 signatures, Non-NIST, 128-bit security
 - Three pure PQ KEM with traditional signature cipher suites
     - ML-KEM768 KEM, Ed25519 signatures, Non-NIST, 128-bit security
@@ -109,12 +109,12 @@ Therefore the hybrid KEM, traditional signature cipher suites at the 128-bit sec
 The hybrid KEM, traditional signature cipher suite uses the same hybrid KEM as the first cipher suite, the ChaCha20-Poly1305 {{!RFC8439}} AEAD algorithm, HMAC with SHA-384, and the pure PQ signature algorithm ML-DSA-44.
 ChaCha20-Poly1305 was chosen for acceptable performance when implemented entirely in software.
 
-All other cipher suites specified in this specication use AES256 GCM {{GCM}} as the AEAD algorithm, and HMAC {{!RFC2104}} with SHA-384 {{SHS}} as the hash function.
+All other cipher suites specified in this specification use AES256 GCM {{GCM}} as the AEAD algorithm, and HMAC {{!RFC2104}} with SHA-384 {{SHS}} as the hash function.
 
 While many deployment prefer hybrid KEMs, pure PQ KEM cipher suites are preferred by some MLS deployments for use with the Amortized PQ MLS Combiner {{?I-D.ietf-mls-combiner}}, or to align with recommendations from the US government's Commercial National Security Algorithm Suite 2.0 {{CNSA2.0}}.
 
 ML-KEM uses the SHAKE and SHA-3 algorithms {{FIPS202}} internally (see Section 4.1 of {{MLKEM}}).
-Likewise the three hybrid KEMs {{!I-D.irtf-cfrg-concrete-hybrid-kems}} used in this specication use SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a Key Derivation Function (KDF) inside the hybrid combiner.
+Likewise the three hybrid KEMs {{!I-D.irtf-cfrg-concrete-hybrid-kems}} used in this specification use SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a Key Derivation Function (KDF) inside the hybrid combiner.
 
 MLS extensively uses the two-stage KDF functions `Extract` and `Expand` defined in {{Section 4.2 of !I-D.ietf-hpke-hpke}} to derive keys in the ratchet tree {{Section 7.4 of RFC9420}}, the key schedule {{Section 8 of RFC9420}}, and the secret tree {{Section 9 of RFC9420}}.
 In particular, MLS uses the `Extract` function to incorporate commit secrets and pre-shared keys into the key schedule.
