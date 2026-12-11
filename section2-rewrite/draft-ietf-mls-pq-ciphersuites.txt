@@ -146,8 +146,8 @@ Table of Contents
 
       -  ML-KEM768 + P-256 KEM, P-256 signatures, NIST, 128-bit security
 
-   *  A hybrid KEM with traditional signature cipher suite, intended for
-      software environments without hardware accelleration available.
+   *  A hybrid KEM with PQ signature cipher suite, intended for software
+      environments without hardware accelleration available.
 
       -  ML-KEM768 + X25519 KEM, ML-DSA-44 signatures, Non-NIST, 128-bit
          security
@@ -187,9 +187,9 @@ Table of Contents
    algorithm ML-DSA-44.  ChaCha20-Poly1305 was chosen for acceptable
    performance when implemented entirely in software.
 
-   All other cipher suites specified in this specication use AES256 GCM
-   [GCM] as the AEAD algorithm, and HMAC [RFC2104] with SHA-384 [SHS] as
-   the hash function.
+   All other cipher suites specified in this specification use AES256
+   GCM [GCM] as the AEAD algorithm, and HMAC [RFC2104] with SHA-384
+   [SHS] as the hash function.
 
    While many deployment prefer hybrid KEMs, pure PQ KEM cipher suites
    are preferred by some MLS deployments for use with the Amortized PQ
@@ -199,7 +199,7 @@ Table of Contents
 
    ML-KEM uses the SHAKE and SHA-3 algorithms [FIPS202] internally (see
    Section 4.1 of [MLKEM]).  Likewise the three hybrid KEMs
-   [I-D.irtf-cfrg-concrete-hybrid-kems] used in this specication use
+   [I-D.irtf-cfrg-concrete-hybrid-kems] used in this specification use
    SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a Key
    Derivation Function (KDF) inside the hybrid combiner.
 
