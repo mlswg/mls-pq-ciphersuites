@@ -1,5 +1,5 @@
 ---
-title: ML-KEM and Hybrid Cipher Suites for Messaging Layer Security
+title: ML-KEM and Hybrid Cipher Suites for Messaging Layer Security (MLS)
 abbrev: MLS Cipher Suites with ML-KEM
 docname: draft-ietf-mls-pq-ciphersuites-latest
 ipr: trust200902
@@ -74,13 +74,13 @@ informative:
 --- abstract
 
 This specification registers new cipher suites for Messaging Layer Security (MLS) based on "post-quantum" algorithms, which are intended to be resilient to attack by quantum computers.
-These cipher suites are constructed using the new Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM), optionally in combination with traditional elliptic curve KEMs, together with appropriate authenticated encryption, hash, and signature algorithms.
+These cipher suites are constructed using the new Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM), optionally in combination with traditional elliptic curve Key-Encapsulation Mechanisms (KEMs), together with appropriate authenticated encryption, hash, and signature algorithms.
 
 --- middle
 
 # Introduction
 
-The potential availability of a cryptographically-relevant quantum computer has caused concern that well-funded adversaries could overturn long-held assumptions about the security assurances of classical Key Encapsulation Mechanisms (KEMs) and classical cryptographic signatures, which are fundamental to modern security protocols, including the MLS protocol {{!RFC9420}}.
+The potential availability of cryptographically-relevant quantum computers (CRQCs) ({{Section 3 of ?RFC9958}}) has caused concern that well-funded adversaries could overturn long-held assumptions about the security assurances of classical Key Encapsulation Mechanisms (KEMs) and classical cryptographic signatures, which are fundamental to security protocols, including the MLS protocol {{!RFC9420}}.
 
 Of particular concern are "harvest now, decrypt later" attacks, by which an attacker could collect encrypted traffic now, before a quantum computer exists, and later use a quantum computer to break the confidentiality protections on the collected traffic.
 
@@ -119,7 +119,7 @@ These eleven cipher suites fall into five categories as follows:
 > Note that security levels for an MLS cipher suite take the security level of the weakest component.
 
 Some parts of the community wish to support the 128-bit security level with the same Authenticated Encryption with Associated Data (AEAD) {{!RFC5116}} algorithms and hash function as used in the default cipher suite registered in {{!RFC9420}}: (AES128 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-256 {{SHS}}); while other parts of the community would like to follow recent recommendations to transition immediately to AES256 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-384 {{SHS}}.
-Therefore the hybrid KEM, traditional signature cipher suites at the 128-bit security level (X25519/Ed25519 and P-256), are each registered once with AES128 GCM and SHA-256, and once with AES256 GCM and SHA-384.
+Therefore, the hybrid KEM, traditional signature cipher suites at the 128-bit security level (X25519/Ed25519 and P-256), are each registered once with AES128 GCM and SHA-256, and once with AES256 GCM and SHA-384.
 
 The hybrid KEM, traditional signature cipher suite uses the same hybrid KEM as the first cipher suite, the ChaCha20-Poly1305 {{!RFC8439}} AEAD algorithm, HMAC with SHA-384, and the pure PQ signature algorithm ML-DSA-44.
 ChaCha20-Poly1305 was chosen for acceptable performance when implemented entirely in software.
@@ -131,7 +131,7 @@ While many deployments prefer hybrid KEMs, pure PQ KEM cipher suites are preferr
 ML-KEM uses the SHAKE and SHA-3 algorithms {{FIPS202}} internally (see Section 4.1 of {{MLKEM}}).
 Likewise the three hybrid KEMs {{!I-D.irtf-cfrg-concrete-hybrid-kems}} used in this specification use SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a Key Derivation Function (KDF) inside the hybrid combiner.
 
-MLS extensively uses the two-stage KDF functions `Extract` and `Expand` defined in {{Section 4.2 of !I-D.ietf-hpke-hpke}} to derive keys in the ratchet tree {{Section 7.4 of RFC9420}}, the key schedule {{Section 8 of RFC9420}}, and the secret tree {{Section 9 of RFC9420}}.
+MLS extensively uses the two-stage KDF functions `Extract` and `Expand` defined in {{Section 4.2 of !I-D.ietf-hpke-hpke}} to derive keys in the ratchet tree ({{Section 7.4 of RFC9420}}), the key schedule ({{Section 8 of RFC9420}}), and the secret tree ({{Section 9 of RFC9420}}).
 In particular, MLS uses the `Extract` function to incorporate commit secrets and pre-shared keys into the key schedule.
 As {{!I-D.ietf-hpke-pq}} does not define either function for "single-stage" KDFs like SHAKE (see {{Section 5 of !I-D.ietf-hpke-pq}}), the cipher suites defined here use the HMAC-based KDF (HKDF) algorithms HKDF-SHA384 and HKDF-SHA256 for the KDF functions used inside MLS.
 
@@ -146,7 +146,7 @@ For the cipher suites using ML-DSA, the `SignaturePublicKey` ({{Section 5.1.1 of
 
 ## MLS Cipher Suites
 
-This specification requests that IANA add the following entries to the "MLS Cipher Suites" registry, replacing "XXXX" with the RFC number assigned to this specification:
+This specification requests that IANA add the following entries to the "MLS Cipher Suites" registry under the "Messaging Layer Security (MLS)" registry group, replacing "XXXX" with the RFC number assigned to this specification:
 
 | Value  | Name                                            | Rec | Reference |
 |:=======|:================================================|:====|:========|
