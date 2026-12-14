@@ -342,7 +342,7 @@ Table of Contents
    algorithms are inherently complicated and that implementing them well
    is considerably harder than implementing ML-KEM well, and a more
    likely source of vulnerabilities "in the wild".  For example, this is
-   position taken by the United States federal government [CNSA2.0].
+   the position taken by the United States federal government [CNSA2.0].
 
    A very rough consensus within the IETF community prefers the hybrid-
    KEM approach.  The Cryptographic Forum Research Group of the Internet
