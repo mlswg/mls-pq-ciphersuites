@@ -5,7 +5,7 @@
 MLS                                                              R. Mahy
 Internet-Draft                                                          
 Intended status: Standards Track                            R. L. Barnes
-Expires: 14 June 2027                                   11 December 2026
+Expires: 17 June 2027                                   14 December 2026
 
 
       ML-KEM and Hybrid Cipher Suites for Messaging Layer Security
@@ -53,7 +53,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 14 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -76,6 +76,9 @@ Table of Contents
    3.  IANA Considerations
      3.1.  MLS Cipher Suites
    4.  Security Considerations
+     4.1.  Traditional vs. PQ signatures
+     4.2.  Hybrid vs. Pure PQ KEMs
+     4.3.  Algorithm-specific considerations
    5.  References
      5.1.  Normative References
      5.2.  Informative References
@@ -191,7 +194,7 @@ Table of Contents
    GCM [GCM] as the AEAD algorithm, and HMAC [RFC2104] with SHA-384
    [SHS] as the hash function.
 
-   While many deployment prefer hybrid KEMs, pure PQ KEM cipher suites
+   While many deployments prefer hybrid KEMs, pure PQ KEM cipher suites
    are preferred by some MLS deployments for use with the Amortized PQ
    MLS Combiner [I-D.ietf-mls-combiner], or to align with
    recommendations from the US government's Commercial National Security
@@ -304,6 +307,8 @@ Table of Contents
 
 4.  Security Considerations
 
+4.1.  Traditional vs. PQ signatures
+
    The first eight cipher suites defined in this specification combine a
    post-quantum (or PQ/T hybrid) KEM with a traditional signature
    algorithm.  As such, they are designed to provide confidentiality
@@ -319,6 +324,42 @@ Table of Contents
 
    The last three cipher suites also use post-quantum signature
    algorithms.
+
+4.2.  Hybrid vs. Pure PQ KEMs
+
+   Proponents of hybrid KEMs highlight that ML-KEM, lattice-based
+   cryptography, and post-quantum cryptography generally are relatively
+   new.  It is possible that a new attack on the ML-KEM algorithm
+   specifically or a new mathematical proof could result in a sudden
+   catastrophic break of ML-KEM, as with the attack on the Supersingular
+   Isogeny Diffie-Hellman (SIDH) protocol [SIDH-attack].  For example,
+   this is the position taken by the European Cybersecurity
+   Certification Group (ECCG) Sub-group on Cryptography [ECCG3.0].
+
+   Others argue that the vast majority of practical attacks against
+   deployed systems exploit implementation errors rather than break
+   cryptographic algorithms directly.  They point out that hybrid
+   algorithms are inherently complicated and that implementing them well
+   is considerably harder than implementing ML-KEM well, and a more
+   likely source of vulnerabilities "in the wild".  For example, this is
+   position taken by the United States federal government [CNSA2.0].
+
+   A very rough consensus within the IETF community prefers the hybrid-
+   KEM approach.  The Cryptographic Forum Research Group of the Internet
+   Research Task Force defined all three of the hybrid KEMs used in this
+   specification.  The MLS Working Group does not take a position on
+   this matter.  The cipher suites with hybrid KEMs are considered
+   broadly applicable.
+
+   The pure PQ KEM cipher suites defined in this specification are
+   broadly applicable when paired with a traditional cipher suite using
+   the Amortized PQ MLS Combiner [I-D.ietf-mls-combiner].  They are also
+   specifically applicable whenever the risk of a hybrid implementation
+   failure is deemed more likely or more serious than a break of the
+   underlying cryptography; or when the deployment is required to use
+   pure PQ KEMs, for example when[CNSA2.0]
+
+4.3.  Algorithm-specific considerations
 
    For security considerations related to the KEMs used in this
    specification, please see the documents that define those KEMs:
@@ -428,12 +469,23 @@ Table of Contents
               <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/
               CSI_CNSA_2.0_FAQ_.PDF>.
 
+   [ECCG3.0]  European Union Agency for Cybersecurity (ENISA), "Agreed
+              Cryptographic Mechanisms, Version 3.0", December 2022,
+              <https://certification.enisa.europa.eu/document/
+              download/66de2afa-
+              4863-4115-8253-855a557b6967_en?filename=202612-eccg-acm-
+              3.0.pdf>.
+
    [I-D.ietf-mls-combiner]
               Tian, X., Hale, B., Mularczyk, M., and Joël, "Amortized PQ
               MLS Combiner", Work in Progress, Internet-Draft, draft-
               ietf-mls-combiner-02, 22 October 2025,
               <https://datatracker.ietf.org/doc/html/draft-ietf-mls-
               combiner-02>.
+
+   [SIDH-attack]
+              Castryck, W. and T. Decru, "An efficient key recovery
+              attack on SIDH", 2022, <https://eprint.iacr.org/2022/975>.
 
 Acknowledgments
 
