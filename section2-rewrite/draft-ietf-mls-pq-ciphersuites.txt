@@ -344,20 +344,18 @@ Table of Contents
    likely source of vulnerabilities "in the wild".  For example, this is
    the position taken by the United States federal government [CNSA2.0].
 
-   A very rough consensus within the IETF community prefers the hybrid-
-   KEM approach.  The Cryptographic Forum Research Group of the Internet
-   Research Task Force defined all three of the hybrid KEMs used in this
-   specification.  The MLS Working Group does not take a position on
-   this matter.  The cipher suites with hybrid KEMs are considered
-   broadly applicable.
-
-   The pure PQ KEM cipher suites defined in this specification are
-   broadly applicable when paired with a traditional cipher suite using
-   the Amortized PQ MLS Combiner [I-D.ietf-mls-combiner].  They are also
-   specifically applicable whenever the risk of a hybrid implementation
-   failure is deemed more likely or more serious than a break of the
-   underlying cryptography; or when the deployment is required to use
-   pure PQ KEMs, for example when following [CNSA2.0].
+   The MLS Working Group does not take a position on this matter.  The
+   Cryptographic Forum Research Group of the Internet Research Task
+   Force defined all three of the hybrid KEMs used in this
+   specification.  The cipher suites with hybrid KEMs are considered
+   broadly applicable.  The pure PQ KEM cipher suites defined in this
+   specification are broadly applicable when paired with a traditional
+   cipher suite using the Amortized PQ MLS Combiner
+   [I-D.ietf-mls-combiner].  They are also specifically applicable
+   whenever the risk of a hybrid implementation failure is deemed more
+   likely or more serious than a break of the underlying cryptography;
+   or when the deployment is required to use pure PQ KEMs, for example
+   when following [CNSA2.0].
 
 4.3.  Algorithm-specific considerations
 

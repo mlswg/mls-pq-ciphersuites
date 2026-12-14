@@ -1545,12 +1545,11 @@ For example, this is the position taken by the European Cybersecurity Certificat
 <p id="section-4.2-2">Others argue that the vast majority of practical attacks against deployed systems exploit implementation errors rather than break cryptographic algorithms directly.
 They point out that hybrid algorithms are inherently complicated and that implementing them well is considerably harder than implementing ML-KEM well, and a more likely source of vulnerabilities "in the wild".
 For example, this is the position taken by the United States federal government <span>[<a href="#CNSA2.0" class="cite xref">CNSA2.0</a>]</span>.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
-<p id="section-4.2-3">A very rough consensus within the IETF community prefers the hybrid-KEM approach.
+<p id="section-4.2-3">The MLS Working Group does not take a position on this matter.
 The Cryptographic Forum Research Group of the Internet Research Task Force defined all three of the hybrid KEMs used in this specification.
-The MLS Working Group does not take a position on this matter.
-The cipher suites with hybrid KEMs are considered broadly applicable.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
-<p id="section-4.2-4">The pure PQ KEM cipher suites defined in this specification are broadly applicable when paired with a traditional cipher suite using the Amortized PQ MLS Combiner <span>[<a href="#I-D.ietf-mls-combiner" class="cite xref">I-D.ietf-mls-combiner</a>]</span>.
-They are also specifically applicable whenever the risk of a hybrid implementation failure is deemed more likely or more serious than a break of the underlying cryptography; or when the deployment is required to use pure PQ KEMs, for example when following <span>[<a href="#CNSA2.0" class="cite xref">CNSA2.0</a>]</span>.<a href="#section-4.2-4" class="pilcrow">¶</a></p>
+The cipher suites with hybrid KEMs are considered broadly applicable.
+The pure PQ KEM cipher suites defined in this specification are broadly applicable when paired with a traditional cipher suite using the Amortized PQ MLS Combiner <span>[<a href="#I-D.ietf-mls-combiner" class="cite xref">I-D.ietf-mls-combiner</a>]</span>.
+They are also specifically applicable whenever the risk of a hybrid implementation failure is deemed more likely or more serious than a break of the underlying cryptography; or when the deployment is required to use pure PQ KEMs, for example when following <span>[<a href="#CNSA2.0" class="cite xref">CNSA2.0</a>]</span>.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="algorithm-specific-considerations">
