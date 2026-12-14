@@ -357,7 +357,7 @@ Table of Contents
    specifically applicable whenever the risk of a hybrid implementation
    failure is deemed more likely or more serious than a break of the
    underlying cryptography; or when the deployment is required to use
-   pure PQ KEMs, for example when[CNSA2.0]
+   pure PQ KEMs, for example when following [CNSA2.0].
 
 4.3.  Algorithm-specific considerations
 
