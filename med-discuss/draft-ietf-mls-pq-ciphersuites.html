@@ -1317,15 +1317,20 @@ The signature schemes values for ML-DSA-44, ML-DSA-65, and ML-DSA-87 <span>[<a h
       <h2 id="name-operational-considerations">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-operational-considerations" class="section-name selfRef">Operational Considerations</a>
       </h2>
-<p id="section-3-1">The selection of an MLS cipher suite using ML-KEM (optionally with ML-DSA) has significant implications on the size of structures sent on the wire and stored by MLS clients.
+<p id="section-3-1">This specification does not modify the Mandatory-To-Implement (MTI) cipher suite (0x0001), which uses X25519 for key exchange, AES-128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">The selection of an MLS cipher suite using ML-KEM (optionally with ML-DSA) has significant implications on the size of structures sent on the wire and stored by MLS clients.
 Except when using Partial MLS <span>[<a href="#I-D.ietf-mls-partial" class="cite xref">I-D.ietf-mls-partial</a>]</span>, when a new joiner is added to an MLS group, the new joiner must load the entire ratchet tree.
-The ratchet tree contains a LeafNode object per client, which contains a public KEM key, a public signature key, and a signature.<a href="#section-3-1" class="pilcrow">¶</a></p>
-<p id="section-3-2">For example, moving from the Mandatory-To-Implement (MTI) cipher suite (0x0001) to cipher suite 0x0010 (which uses the ML-KEM-768 plus X25519 hybrid KEM), adds 1184 bytes per client to the ratchet tree.
+The ratchet tree contains a LeafNode object per client, which contains a public KEM key, a public signature key, and a signature.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">For example, moving from the MTI cipher suite to cipher suite 0x0010 (which uses the ML-KEM-768 plus X25519 hybrid KEM), adds 1184 bytes per client to the ratchet tree.
 For a group of 1000 clients (a number frequently encountered in instant messaging applications of MLS), this adds over 1MB to the ratchet tree.
-Using cipher suite 0x0021 (which uses ML-KEM-768, and ML-DSA-65 for signatures), adds over 6MB to the ratchet tree compared to the MTI cipher suite.<a href="#section-3-2" class="pilcrow">¶</a></p>
-<div id="pq-sizes">
+Using cipher suite 0x0021 (which uses ML-KEM-768, and ML-DSA-65 for signatures), adds over 6MB to the ratchet tree compared to the MTI cipher suite.
+A group of 50000 clients using cipher suite 0x0021 would require an additional 300MB for its ratchet tree.<a href="#section-3-3" class="pilcrow">¶</a></p>
+<span id="name-size-comparison-among-ciphe"></span><div id="pq-sizes">
 <table class="center" id="table-1">
-        <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+        <caption>
+<a href="#table-1" class="selfRef">Table 1</a>:
+<a href="#name-size-comparison-among-ciphe" class="selfRef">Size comparison among cipher suites</a>
+        </caption>
 <thead>
           <tr>
             <th class="text-left" rowspan="1" colspan="1">Cipher Suite(s)</th>
@@ -1437,11 +1442,19 @@ Using cipher suite 0x0021 (which uses ML-KEM-768, and ML-DSA-65 for signatures),
         </tbody>
       </table>
 </div>
-<p id="section-3-4">While not negligible, the slightly larger size of MLS messages caused by migrating from AES-128-GCM to AES-256-GCM or from SHA-256 to SHA-384 is insignificant compared to the size increases from traditional to PQ or hybrid KEMs or from traditional to PQ signatures.<a href="#section-3-4" class="pilcrow">¶</a></p>
-<p id="section-3-5">The performance of ML-KEM and ML-DSA is comparable to the performance of traditional KEMs and signature algorithms.
-It is unlikely to be a substantial barrier to deployment.<a href="#section-3-5" class="pilcrow">¶</a></p>
-<p id="section-3-6">In order to facilitate migrating an MLS group, the ReInit mechanism (<span><a href="https://rfc-editor.org/rfc/rfc9420#section-11.2" class="relref">Section 11.2</a> of [<a href="#RFC9420" class="cite xref">RFC9420</a>]</span>) was designed to make a such a cipher suite migration relatively straightforward.
-This mechanism relies on the <code>capabilities.cipher_suites</code> advertisements in the LeafNodes of each client.<a href="#section-3-6" class="pilcrow">¶</a></p>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-3-5.1">
+          <p id="section-3-5.1.1">Note: The authors plan to remove this table<a href="#section-3-5.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-3-6">While not negligible, the slightly larger size of MLS messages caused by migrating from AES-128-GCM to AES-256-GCM or from SHA-256 to SHA-384 is insignificant compared to the size increases from traditional to PQ or hybrid KEMs or from traditional to PQ signatures.<a href="#section-3-6" class="pilcrow">¶</a></p>
+<p id="section-3-7">The performance of ML-KEM and ML-DSA is comparable to the performance of traditional KEMs and signature algorithms.
+It is unlikely to be a substantial barrier to deployment.<a href="#section-3-7" class="pilcrow">¶</a></p>
+<p id="section-3-8">The ReInit mechanism (<span><a href="https://rfc-editor.org/rfc/rfc9420#section-11.2" class="relref">Section 11.2</a> of [<a href="#RFC9420" class="cite xref">RFC9420</a>]</span>) was designed to make it relatively straightforward to migrate an existing MLS group to another the cipher suite migration of an existing MLS group.
+This mechanism relies on the <code>capabilities.cipher_suites</code> advertisements in the LeafNodes of each client.<a href="#section-3-8" class="pilcrow">¶</a></p>
+<p id="section-3-9">Because of the variety of different applications using MLS and their different needs, interoperability is likely to be managed on a per-application basis.
+For example, the More Instant Messaging Interoperability (MIMI) WG could define an MLS cipher suite that is mandatory-to-implement among MIMI implementations.
+Popular MLS stack implementations already implement most or all of the registered cipher suites.<a href="#section-3-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
@@ -1466,7 +1479,7 @@ This mechanism relies on the <code>capabilities.cipher_suites</code> advertiseme
               <th class="text-left" rowspan="1" colspan="1">Value</th>
               <th class="text-left" rowspan="1" colspan="1">Name</th>
               <th class="text-left" rowspan="1" colspan="1">Rec</th>
-              <th class="text-left" rowspan="1" colspan="1">Reference</th>
+              <th class="text-left" rowspan="1" colspan="1">Ref</th>
             </tr>
           </thead>
           <tbody>
