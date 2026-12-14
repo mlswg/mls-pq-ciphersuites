@@ -267,7 +267,7 @@ Table of Contents
    |0x0022|MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87            |Y  |RFCXXXX  |
    +------+------------------------------------------------------+---+---------+
 
-                                  Table 1
+              Table 1: Proposed new IANA cipher suite entries
 
    The mapping of cipher suites to HPKE primitives [I-D.ietf-hpke-hpke],
    HMAC hash functions, and TLS signature schemes values [RFC9846] is as
@@ -299,7 +299,7 @@ Table of Contents
     |0x0022|0x0042| 0x0002 | 0x0002 | SHA384 | mldsa87                |
     +------+------+--------+--------+--------+------------------------+
 
-                                  Table 2
+                 Table 2: Algorithms for new cipher suites
 
    The hash used for the MLS transcript hash is the one referenced in
    the cipher suite name.  "SHA256" and "SHA384" refer to the SHA-256
