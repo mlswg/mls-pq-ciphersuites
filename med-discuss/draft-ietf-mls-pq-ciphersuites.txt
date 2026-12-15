@@ -5,7 +5,7 @@
 MLS                                                              R. Mahy
 Internet-Draft                                                          
 Intended status: Standards Track                            R. L. Barnes
-Expires: 17 June 2027                                   14 December 2026
+Expires: 18 June 2027                                   15 December 2026
 
 
       ML-KEM and Hybrid Cipher Suites for Messaging Layer Security
@@ -53,7 +53,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 17 June 2027.
+   This Internet-Draft will expire on 18 June 2027.
 
 Copyright Notice
 
@@ -238,7 +238,8 @@ Table of Contents
 
    This specification does not modify the Mandatory-To-Implement (MTI)
    cipher suite (0x0001), which uses X25519 for key exchange, AES-
-   128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures.
+   128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures
+   (Section 17.1 of [RFC9420]).
 
    The selection of an MLS cipher suite using ML-KEM (optionally with
    ML-DSA signatures) has significant implications on the size of
@@ -307,17 +308,16 @@ Table of Contents
 
    The ReInit mechanism (Section 11.2 of [RFC9420]) was designed to make
    it relatively straightforward to migrate an existing MLS group to
-   another the cipher suite migration of an existing MLS group.  This
-   mechanism relies on the capabilities.cipher_suites advertisements in
-   the LeafNodes of each client.
+   another the cipher suite.  This mechanism relies on the
+   capabilities.cipher_suites advertisements in the LeafNodes of each
+   client.
 
    Because of the variety of different applications using MLS and their
    different needs, interoperability is likely to be managed on a per-
    application basis.  For example, the More Instant Messaging
    Interoperability (MIMI) WG could define an MLS cipher suite that is
-   mandatory-to-implement among MIMI implementations.  Popular MLS stack
-   implementations already implement most or all of the registered
-   cipher suites.
+   MTI among MIMI implementations.  Popular MLS stack implementations
+   already implement most or all of the registered cipher suites.
 
 4.  IANA Considerations
 
