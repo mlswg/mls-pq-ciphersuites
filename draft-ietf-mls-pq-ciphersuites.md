@@ -142,13 +142,59 @@ For the cipher suites using ML-DSA, the `SignaturePublicKey` ({{Section 5.1.1 of
 `SignWithLabel` and `VerifyWithLabel` ({{Section 5.1.2 of RFC9420}}) use ML-DSA.Sign and ML-DSA.Verify (Algorithm 3 of {{MLDSA}}) with the serialized `SignContent` as the message and with the {{MLDSA}} context (ctx) parameter set to the empty string; the MLS label carried in `SignContent` provides domain separation.
 
 
+# Operational Considerations
+
+This specification does not modify the Mandatory-To-Implement (MTI) cipher suite (0x0001), which uses X25519 for key exchange, AES-128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures ({{Section 17.1 of RFC9420}}).
+
+The selection of an MLS cipher suite using ML-KEM (optionally with ML-DSA signatures) has significant implications on the size of structures sent on the wire and stored by MLS clients.
+Except when using Partial MLS {{?I-D.ietf-mls-partial}}, when a new joiner is added to an MLS group, the new joiner must load the entire ratchet tree.
+The ratchet tree contains a LeafNode object per client, which contains a public KEM key, a public signature key, and a signature.
+
+For example, moving from the MTI cipher suite to cipher suite 0x0010 (which uses the ML-KEM-768 plus X25519 hybrid KEM), adds 1184 bytes per client to the ratchet tree.
+For a group of 1000 clients (a number frequently encountered in instant messaging applications of MLS), this adds over 1MB to the ratchet tree.
+Using cipher suite 0x0021 (which uses the ML-KEM-768 KEM and ML-DSA-65 for signatures), adds over 6MB to the ratchet tree compared to the MTI cipher suite.
+A group of 50000 clients using cipher suite 0x0021 would require an additional 300MB for its ratchet tree.
+
+| Cipher Suite(s) | KEM pubkey | ciphertext | sig pubkey | signature |
+|-----------------+-----------+------------+--------+-----------|
+| 0x0001 ,0x0003  |   32 |   32 |   32 |   64 |
+| 0x0002          |   65 |   65 |   65 |   64 |
+| 0x0004 ,0x0006  |   56 |   56 |   56 |  114 |
+| 0x0005          |  133 |  133 |  133 |  132 |
+| 0x0007          |   97 |   97 |   97 |   96 |
+| 0x0010, 0x0011  | 1216 | 1120 |   32 |   64 |
+| 0x0012, 0x0013  | 1249 | 1153 |   65 |   64 |
+| 0x0014          | 1665 | 1665 |   97 |   96 |
+| 0x0015          | 1184 | 1088 |   32 |   64 |
+| 0x0016          | 1184 | 1088 |   65 |   64 |
+| 0x0017          | 1568 | 1568 |   97 |   96 |
+| 0x0020          | 1216 | 1120 | 1312 | 2420 |
+| 0x0021          | 1184 | 1088 | 1952 | 3309 |
+| 0x0022          | 1568 | 1568 | 2592 | 4627 |
+{: #pq-sizes title="Size comparison among cipher suites" cols="8l 7r 7r 7r 7r"}
+
+> Note: The authors plan to remove this table
+
+While not negligible, the slightly larger size of MLS messages caused by migrating from AES-128-GCM to AES-256-GCM or from SHA-256 to SHA-384 is insignificant compared to the size increases from traditional to PQ or hybrid KEMs or from traditional to PQ signatures.
+
+The performance of ML-KEM and ML-DSA is comparable to the performance of traditional KEMs and signature algorithms.
+It is unlikely to be a substantial barrier to deployment.
+
+The ReInit mechanism ({{Section 11.2 of !RFC9420}}) was designed to make it relatively straightforward to migrate an existing MLS group to another the cipher suite.
+This mechanism relies on the `capabilities.cipher_suites` advertisements in the LeafNodes of each client.
+
+Because of the variety of different applications using MLS and their different needs, interoperability is likely to be managed on a per-application basis.
+For example, the More Instant Messaging Interoperability (MIMI) WG could define an MLS cipher suite that is MTI among MIMI implementations.
+Popular MLS stack implementations already implement most or all of the registered cipher suites.
+
+
 # IANA Considerations
 
 ## MLS Cipher Suites
 
 This specification requests that IANA add the following entries to the "MLS Cipher Suites" registry, replacing "XXXX" with the RFC number assigned to this specification:
 
-| Value  | Name                                            | Rec | Reference |
+| Value  | Name                                            | Rec | Ref     |
 |:=======|:================================================|:====|:========|
 | 0x0010 | MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519 |  Y  | RFCXXXX |
 | 0x0011 | MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519 |  Y  | RFCXXXX |
