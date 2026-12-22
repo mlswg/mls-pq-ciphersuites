@@ -72,9 +72,21 @@ Copyright Notice
 Table of Contents
 
    1.  Introduction
-     1.1.  Size Concerns
+     1.1.  Multiple variations
+     1.2.  Size Concerns
    2.  Post-quantum KEM Cipher Suites
-   3.  Extract and Expand functions
+     2.1.  MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519
+     2.2.  MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519
+     2.3.  MLS_128_MLKEM768P256_AES128GCM_SHA256_P256
+     2.4.  MLS_128_MLKEM768P256_AES256GCM_SHA384_P256
+     2.5.  MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384
+     2.6.  MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519
+     2.7.  MLS_128_MLKEM768_AES256GCM_SHA384_P256
+     2.8.  MLS_192_MLKEM1024_AES256GCM_SHA384_P384
+     2.9.  MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44
+     2.10. MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65
+     2.11. MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87
+   3.  The MLS KDF
    4.  ML-DSA with MLS
    5.  Migrating Cipher Suites
    6.  IANA Considerations
@@ -152,7 +164,45 @@ Table of Contents
 
               Table 1: Proposed new IANA cipher suite entries
 
-1.1.  Size Concerns
+      Note that security levels for an MLS cipher suite take the
+      security level of the weakest component.
+
+1.1.  Multiple variations
+
+   Following the pattern of base MLS, this specification defines several
+   variations, to allow for users that prefer to only use NIST-approved
+   cryptography, users that prefer a higher security level, users that
+   prefer a PQ/T hybrid KEM or pure ML-KEM, and users that prefer
+   traditional or PQ signatures.
+
+   While many deployments prefer hybrid KEMs, pure PQ KEM cipher suites
+   are preferred by some MLS deployments for use with the Amortized PQ
+   MLS Combiner [I-D.ietf-mls-combiner], or to align with
+   recommendations from the US government's Commercial National Security
+   Algorithm Suite 2.0 [CNSA2.0].
+
+   Some parts of the community wish to support the 128-bit security
+   level with the same Authenticated Encryption with Associated Data
+   (AEAD) [RFC5116] algorithms and hash function as used in the default
+   cipher suite registered in [RFC9420]: (AES128 GCM [GCM], and HMAC
+   [RFC2104] with SHA-256 [SHS]); while other parts of the community
+   would like to transition immediately to AES256 GCM [GCM], and HMAC
+   [RFC2104] with SHA-384 [SHS] as a form of cheap insurance.  Therefore
+   the hybrid KEM, traditional signature cipher suites at the 128-bit
+   security level (X25519/Ed25519 and P-256), are each registered once
+   with AES128 GCM and SHA-256, and once with AES256 GCM and SHA-384.
+
+   The hybrid KEM, PQ signature cipher suite uses the same hybrid KEM as
+   the first cipher suite, the ChaCha20-Poly1305 [RFC8439] AEAD
+   algorithm, HMAC with SHA-384, and the pure PQ signature algorithm ML-
+   DSA-44.  ChaCha20-Poly1305 was chosen for acceptable performance when
+   implemented entirely in software.
+
+   All other cipher suites specified in this specification use AES256
+   GCM [GCM] as the AEAD algorithm, and HMAC [RFC2104] with SHA-384
+   [SHS] as the hash function.
+
+1.2.  Size Concerns
 
    The selection of an MLS cipher suite using ML-KEM (optionally with
    ML-DSA signatures) has significant implications on the size of
@@ -184,56 +234,8 @@ Table of Contents
 
 2.  Post-quantum KEM Cipher Suites
 
-   Following the pattern of base MLS, this specification defines several
-   variations, to allow for users that prefer to only use NIST-approved
-   cryptography, users that prefer a higher security level, users that
-   prefer a PQ/T hybrid KEM or pure ML-KEM, and users that prefer
-   traditional or PQ signatures.
-
-   These eleven cipher suites fall into five categories as follows:
-
-   *  A hybrid KEM "upgrade" from three popular, pre-existing cipher
-      suites
-
-      -  ML-KEM768 + X25519 KEM, Ed25519 signatures, Non-NIST, 128-bit
-         security
-
-      -  ML-KEM768 + P-256 KEM, P-256 signatures, NIST, 128-bit security
-
-      -  ML-KEM1024 + P-384 KEM, P-384 signatures, NIST, 192-bit
-         security
-
-   *  A hybrid KEM "upgrade" for two pre-existing cipher suites at the
-      128-bit security level, but strengthening the baseline AEAD, HASH,
-      and KDF functions.
-
-      -  ML-KEM768 + X25519 KEM, Ed25519 signatures, Non-NIST, 128-bit
-         security
-
-      -  ML-KEM768 + P-256 KEM, P-256 signatures, NIST, 128-bit security
-
-   *  A hybrid KEM with PQ signature cipher suite, intended for software
-      environments without hardware accelleration available.
-
-      -  ML-KEM768 + X25519 KEM, ML-DSA-44 signatures, Non-NIST, 128-bit
-         security
-
-   *  Three pure PQ KEM with traditional signature cipher suites
-
-      -  ML-KEM768 KEM, Ed25519 signatures, Non-NIST, 128-bit security
-
-      -  ML-KEM768 KEM, P-256 signatures, NIST, 128-bit security
-
-      -  ML-KEM1024 KEM, P-384 signatures, NIST, 192-bit security
-
-   *  Two pure PQ KEM and PQ signature cipher suites
-
-      -  ML-KEM768 KEM, ML-DSA-65 signatures, NIST, 192-bit security
-
-      -  ML-KEM1024 KEM, ML-DSA-87 signatures, NIST, 256-bit security
-
-      Note that security levels for an MLS cipher suite take the
-      security level of the weakest component.
+   This specification defines the eleven new MLS cipher suites in
+   Table 1.
 
    The mapping of cipher suites to HPKE primitives [I-D.ietf-hpke-hpke],
    HMAC hash functions, and TLS signature schemes values [RFC9846] is as
@@ -271,39 +273,230 @@ Table of Contents
    the cipher suite name.  "SHA256" and "SHA384" refer to the SHA-256
    and SHA-384 functions defined in [SHS].
 
-   Some parts of the community wish to support the 128-bit security
-   level with the same Authenticated Encryption with Associated Data
-   (AEAD) [RFC5116] algorithms and hash function as used in the default
-   cipher suite registered in [RFC9420]: (AES128 GCM [GCM], and HMAC
-   [RFC2104] with SHA-256 [SHS]); while other parts of the community
-   would like to transition immediately to AES256 GCM [GCM], and HMAC
-   [RFC2104] with SHA-384 [SHS] as a form of cheap insurance.  Therefore
-   the hybrid KEM, traditional signature cipher suites at the 128-bit
-   security level (X25519/Ed25519 and P-256), are each registered once
-   with AES128 GCM and SHA-256, and once with AES256 GCM and SHA-384.
-
-   The hybrid KEM, PQ signature cipher suite uses the same hybrid KEM as
-   the first cipher suite, the ChaCha20-Poly1305 [RFC8439] AEAD
-   algorithm, HMAC with SHA-384, and the pure PQ signature algorithm ML-
-   DSA-44.  ChaCha20-Poly1305 was chosen for acceptable performance when
-   implemented entirely in software.
-
-   All other cipher suites specified in this specification use AES256
-   GCM [GCM] as the AEAD algorithm, and HMAC [RFC2104] with SHA-384
-   [SHS] as the hash function.
-
-   While many deployments prefer hybrid KEMs, pure PQ KEM cipher suites
-   are preferred by some MLS deployments for use with the Amortized PQ
-   MLS Combiner [I-D.ietf-mls-combiner], or to align with
-   recommendations from the US government's Commercial National Security
-   Algorithm Suite 2.0 [CNSA2.0].
-
    The PQ/T hybrid KEMs and the pure ML-KEM HPKE integration use the
    KEMs defined in [I-D.ietf-hpke-pq].  The signature scheme values for
    ML-DSA-44, ML-DSA-65, and ML-DSA-87 [MLDSA] are defined in
    [I-D.ietf-tls-mldsa].
 
-3.  Extract and Expand functions
+2.1.  MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519
+
+   This is the same as Mandatory to Implement (MTI) cipher suite
+   (0x0001), except that the KEM is replaced with a hybrid KEM.
+
+   *  *Cipher Suite*: 0x0010
+      (MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519)
+
+   *  *Security Level*: 128 bits
+
+   *  *KEM*: ML-KEM-768 + X25519 (hybrid)
+
+   *  *KDF*: HKDF SHA-256
+
+   *  *AEAD*: AES128-GCM
+
+   *  *Hash*: SHA-256
+
+   *  *Signature*: Ed25519 (traditional)
+
+2.2.  MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519
+
+   This is identical to the previous cipher suite, except that the KDF,
+   AEAD, and Hash functions are stronger.
+
+   *  *Cipher Suite*: 0x0011
+      (MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519)
+
+   *  *Security Level*: 128 bits
+
+   *  *KEM*: ML-KEM-768 + X25519 (hybrid)
+
+   *  *KDF*: HKDF SHA-384
+
+   *  *AEAD*: AES256-GCM
+
+   *  *Hash*: SHA-384
+
+   *  *Signature*: Ed25519 (traditional)
+
+2.3.  MLS_128_MLKEM768P256_AES128GCM_SHA256_P256
+
+   This is the same as cipher suite 0x0002, except that the KEM is
+   replaced with a hybrid KEM.
+
+   *  *Cipher Suite*: 0x0012
+      (MLS_128_MLKEM768P256_AES128GCM_SHA256_P256)
+
+   *  *Security Level*: 128 bits
+
+   *  *KEM*: ML-KEM-768 + P-256 (hybrid)
+
+   *  *KDF*: HKDF SHA-256
+
+   *  *AEAD*: AES128-GCM
+
+   *  *Hash*: SHA-256
+
+   *  *Signature*: P-256 (traditional)
+
+2.4.  MLS_128_MLKEM768P256_AES256GCM_SHA384_P256
+
+   This is identical to the previous cipher suite, except that the KDF,
+   AEAD, and Hash functions are stronger.
+
+   *  *Cipher Suite*: 0x0013
+      (MLS_128_MLKEM768P256_AES256GCM_SHA384_P256)
+
+   *  *Security Level*: 128 bits
+
+   *  *KEM*: ML-KEM-768 + P-256 (hybrid)
+
+   *  *KDF*: HKDF SHA-384
+
+   *  *AEAD*: AES256-GCM
+
+   *  *Hash*: SHA-384
+
+   *  *Signature*: P-256 (traditional)
+
+2.5.  MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384
+
+   This is the same as cipher suite 0x0007, except that the KEM is
+   replaced with a hybrid KEM. (*Note*: the security level of cipher
+   suite 0x0007 in Section 17.1 of [RFC9420] was incorrectly listed as
+   256 instead of 192.)
+
+   *  *Cipher Suite*: 0x0014
+      (MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384)
+
+   *  *Security Level*: 192 bits
+
+   *  *KEM*: ML-KEM-1024 + P-384 (hybrid)
+
+   *  *KDF*: HKDF SHA-384
+
+   *  *AEAD*: AES256-GCM
+
+   *  *Hash*: SHA-384
+
+   *  *Signature*: P-384 (traditional)
+
+2.6.  MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519
+
+   This is a pure-PQ KEM, traditional signature cipher suite using the
+   Ed25519 signature algorithm (the same signature scheme as used in the
+   MTI).
+
+   *  *Cipher Suite*: 0x0015 (MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519)
+
+   *  *Security Level*: 128 bits
+
+   *  *KEM*: ML-KEM-768 (pure PQ)
+
+   *  *KDF*: HKDF SHA-384
+
+   *  *AEAD*: AES256-GCM
+
+   *  *Hash*: SHA-384
+
+   *  *Signature*: Ed25519 (traditional)
+
+2.7.  MLS_128_MLKEM768_AES256GCM_SHA384_P256
+
+   This is a pure-PQ KEM, traditional signature cipher suite using the
+   P-256 signature algorithm.
+
+   *  *Cipher Suite*: 0x0016 (MLS_128_MLKEM768_AES256GCM_SHA384_P256)
+
+   *  *Security Level*: 128 bits
+
+   *  *KEM*: ML-KEM-768 (pure PQ)
+
+   *  *KDF*: HKDF SHA-384
+
+   *  *AEAD*: AES256-GCM
+
+   *  *Hash*: SHA-384
+
+   *  *Signature*: P-256 (traditional)
+
+2.8.  MLS_192_MLKEM1024_AES256GCM_SHA384_P384
+
+   This is a pure-PQ KEM, traditional signature cipher suite using the
+   P-384 signature algorithm.
+
+   *  *Cipher Suite*: 0x0017 (MLS_192_MLKEM1024_AES256GCM_SHA384_P384)
+
+   *  *Security Level*: 192 bits
+
+   *  *KEM*: ML-KEM-1024 (pure PQ)
+
+   *  *KDF*: HKDF SHA-384
+
+   *  *AEAD*: AES256-GCM
+
+   *  *Hash*: SHA-384
+
+   *  *Signature*: P-384 (traditional)
+
+2.9.  MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44
+
+   This is a hybrid KEM, pure PQ signature cipher suite, using an AEAD
+   optimized for pure software implementation.
+
+   *  *Cipher Suite*: 0x0020
+      (MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44)
+
+   *  *Security Level*: 128 bits
+
+   *  *KEM*: ML-KEM-768 + X25519 (hybrid)
+
+   *  *KDF*: HKDF SHA-384
+
+   *  *AEAD*: ChaCha20-Poly1305
+
+   *  *Hash*: SHA-384
+
+   *  *Signature*: ML-DSA-44 (pure PQ)
+
+2.10.  MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65
+
+   This is a pure PQ KEM, pure PQ signature cipher suite.
+
+   *  *Cipher Suite*: 0x0021 (MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65)
+
+   *  *Security Level*: 192 bits
+
+   *  *KEM*: ML-KEM-768 (pure PQ)
+
+   *  *KDF*: HKDF SHA-384
+
+   *  *AEAD*: AES256-GCM
+
+   *  *Hash*: SHA-384
+
+   *  *Signature*: ML-DSA-65 (pure PQ)
+
+2.11.  MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87
+
+   This is a pure PQ KEM, pure PQ signature cipher suite with a larger
+   security margin for the pure PQ algorithms.
+
+   *  *Cipher Suite*: 0x0022
+      (MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87)
+
+   *  *Security Level*: 192 bits
+
+   *  *KEM*: ML-KEM-1024 (pure PQ)
+
+   *  *KDF*: HKDF SHA-384
+
+   *  *AEAD*: AES256-GCM
+
+   *  *Hash*: SHA-384
+
+   *  *Signature*: ML-DSA-87 (pure PQ)
+
+3.  The MLS KDF
 
    ML-KEM uses the SHAKE and SHA-3 algorithms [FIPS202] internally (see
    Section 4.1 of [MLKEM]).  Likewise the three hybrid KEMs
