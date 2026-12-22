@@ -85,7 +85,7 @@ Table of Contents
      2.8.  MLS_192_MLKEM1024_AES256GCM_SHA384_P384
      2.9.  MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44
      2.10. MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65
-     2.11. MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87
+     2.11. MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87
    3.  The MLS KDF
    4.  ML-DSA with MLS
    5.  Migrating Cipher Suites
@@ -159,7 +159,7 @@ Table of Contents
    +------+------------------------------------------------------+---+-------+
    |0x0021|MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65             |Y  |RFCXXXX|
    +------+------------------------------------------------------+---+-------+
-   |0x0022|MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87            |Y  |RFCXXXX|
+   |0x0022|MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87            |Y  |RFCXXXX|
    +------+------------------------------------------------------+---+-------+
 
               Table 1: Proposed new IANA cipher suite entries
@@ -476,13 +476,13 @@ Table of Contents
 
    *  *Signature*: ML-DSA-65 (pure PQ)
 
-2.11.  MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87
+2.11.  MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87
 
    This is a pure PQ KEM, pure PQ signature cipher suite with a larger
    security margin for the pure PQ algorithms.
 
    *  *Cipher Suite*: 0x0022
-      (MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87)
+      (MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87)
 
    *  *Security Level*: 192 bits
 
