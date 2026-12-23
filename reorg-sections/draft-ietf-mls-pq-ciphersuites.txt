@@ -8,7 +8,7 @@ Intended status: Standards Track                            R. L. Barnes
 Expires: 26 June 2027                                   23 December 2026
 
 
-      ML-KEM and Hybrid Cipher Suites for Messaging Layer Security
+   ML-KEM and Hybrid Cipher Suites for Messaging Layer Security (MLS)
                  draft-ietf-mls-pq-ciphersuites-latest
 
 Abstract
@@ -18,8 +18,8 @@ Abstract
    to be resilient to attack by quantum computers.  These cipher suites
    are constructed using the new Module-Lattice-Based Key-Encapsulation
    Mechanism (ML-KEM), optionally in combination with traditional
-   elliptic curve KEMs, together with appropriate authenticated
-   encryption, hash, and signature algorithms.
+   elliptic curve Key Encapsulation Mechanisms (KEM), together with
+   appropriate authenticated encryption, hash, and signature algorithms.
 
 About This Document
 
@@ -92,7 +92,7 @@ Table of Contents
    6.  IANA Considerations
    7.  Security Considerations
      7.1.  Traditional vs. PQ signatures
-     7.2.  Hybrid vs. Pure PQ KEMs
+     7.2.  Hybrid vs. pure-PQ KEMs
      7.3.  Randomness
      7.4.  Algorithm-specific considerations
    8.  References
@@ -106,9 +106,9 @@ Table of Contents
    The potential availability of a cryptographically-relevant quantum
    computer has caused concern that well-funded adversaries could
    overturn long-held assumptions about the security assurances of
-   classical Key Encapsulation Mechanisms (KEMs) and classical
-   cryptographic signatures, which are fundamental to modern security
-   protocols, including the MLS protocol [RFC9420].
+   classical KEMs and classical cryptographic signatures, which are
+   fundamental to modern security protocols, including the MLS protocol
+   [RFC9420].
 
    Of particular concern are "harvest now, decrypt later" attacks, by
    which an attacker could collect encrypted traffic now, before a
@@ -123,17 +123,16 @@ Table of Contents
    algorithms are needed.
 
    This specification defines cipher suites that use the post-quantum
-   secure Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM)
-   [MLKEM] together with appropriate symmetric algorithms, and either
-   traditional or Module-Lattice-Based Digital Signature Algorithm (ML-
-   DSA) [MLDSA] post-quantum signature algorithms.  The traditional
-   signature cipher suites address the risk of "harvest now, decrypt
-   later" attacks, while not taking on the additional cost of post-
-   quantum signatures.  The cipher suites with post-quantum signatures
-   use either a pure post-quantum KEM or a Post-Quantum/Traditional (PQ/
-   T) hybrid KEM.  Both ML-KEM and ML-DSA were standardized through a
-   process managed by the United States National Institute of Standards
-   and Technology (NIST).
+   secure ML-KEM algorithm [MLKEM] together with appropriate symmetric
+   algorithms, and either traditional or Module-Lattice-Based Digital
+   Signature Algorithm (ML-DSA) [MLDSA] post-quantum signature
+   algorithms.  The traditional signature cipher suites address the risk
+   of "harvest now, decrypt later" attacks, while not taking on the
+   additional cost of post-quantum signatures.  The cipher suites with
+   post-quantum signatures use either a pure post-quantum (pure-PQ) KEM
+   or a Post-Quantum/Traditional (PQ/T) hybrid KEM.  Both ML-KEM and ML-
+   DSA were standardized through a process managed by the United States
+   National Institute of Standards and Technology (NIST).
 
    +======+======================================================+===+=======+
    |Value |Name                                                  |Rec|Ref    |
@@ -174,7 +173,7 @@ Table of Contents
    prefer a PQ/T hybrid KEM or pure ML-KEM, and users that prefer
    traditional or PQ signatures.
 
-   While many deployments prefer hybrid KEMs, pure PQ KEM cipher suites
+   While many deployments prefer hybrid KEMs, pure-PQ KEM cipher suites
    are preferred by some MLS deployments for use with the Amortized PQ
    MLS Combiner [I-D.ietf-mls-combiner], or to align with
    recommendations from the US government's Commercial National Security
@@ -194,7 +193,7 @@ Table of Contents
 
    The hybrid KEM, PQ signature cipher suite uses the same hybrid KEM as
    the first cipher suite, the ChaCha20-Poly1305 [RFC8439] AEAD
-   algorithm, HMAC with SHA-384, and the pure PQ signature algorithm ML-
+   algorithm, HMAC with SHA-384, and the pure-PQ signature algorithm ML-
    DSA-44.  ChaCha20-Poly1305 was chosen for acceptable performance when
    implemented entirely in software.
 
@@ -212,15 +211,15 @@ Table of Contents
    The ratchet tree contains a LeafNode object per client, which
    contains a public KEM key, a public signature key, and a signature.
 
-   For example, moving from the MTI cipher suite to cipher suite 0x0010
-   (which uses the ML-KEM-768 plus X25519 hybrid KEM), adds 1184 bytes
-   per client to the ratchet tree.  For a group of 1000 clients (a
-   number frequently encountered in instant messaging applications of
-   MLS), this adds over 1MB to the ratchet tree.  Using cipher suite
-   0x0021 (which uses the ML-KEM-768 KEM and ML-DSA-65 for signatures),
-   adds over 6MB to the ratchet tree compared to the MTI cipher suite.
-   A group of 50000 clients using cipher suite 0x0021 would require an
-   additional 300MB for its ratchet tree.
+   For example, moving from the Mandatory to Implement (MTI) cipher
+   suite to cipher suite 0x0010 (which uses the ML-KEM-768 plus X25519
+   hybrid KEM), adds 1184 bytes per client to the ratchet tree.  For a
+   group of 1000 clients (a number frequently encountered in instant
+   messaging applications of MLS), this adds over 1MB to the ratchet
+   tree.  Using cipher suite 0x0021 (which uses the ML-KEM-768 KEM and
+   ML-DSA-65 for signatures), adds over 6MB to the ratchet tree compared
+   to the MTI cipher suite.  A group of 50000 clients using cipher suite
+   0x0021 would require an additional 300MB for its ratchet tree.
 
    While not negligible, the slightly larger size of MLS messages caused
    by migrating from AES-128-GCM to AES-256-GCM or from SHA-256 to
@@ -237,9 +236,12 @@ Table of Contents
    This specification defines the eleven new MLS cipher suites in
    Table 1.
 
-   The mapping of cipher suites to HPKE primitives [I-D.ietf-hpke-hpke],
-   HMAC hash functions, and TLS signature schemes values [RFC9846] is as
-   follows:
+   MLS makes extensive use of Hybrid Public Key Encryption (HPKE)
+   primitives [I-D.ietf-hpke-hpke]: KEMs, Key Derivation Functions
+   (KDF), and Authenticated Encryption with Authenticated Data (AEAD).
+   The mapping of cipher suites to HPKE primitives, Hash-based Message
+   Authentication Code (HMAC) hash functions, and TLS signature schemes
+   values [RFC9846] is as follows:
 
     +======+======+========+========+========+========================+
     |Value |KEM   | KDF    | AEAD   | Hash   | Signature              |
@@ -290,7 +292,7 @@ Table of Contents
 
    *  *KEM*: ML-KEM-768 + X25519 (hybrid)
 
-   *  *KDF*: HKDF SHA-256
+   *  *KDF*: HKDF-SHA256
 
    *  *AEAD*: AES128-GCM
 
@@ -330,7 +332,7 @@ Table of Contents
 
    *  *KEM*: ML-KEM-768 + P-256 (hybrid)
 
-   *  *KDF*: HKDF SHA-256
+   *  *KDF*: HKDF-SHA256
 
    *  *AEAD*: AES128-GCM
 
@@ -350,7 +352,7 @@ Table of Contents
 
    *  *KEM*: ML-KEM-768 + P-256 (hybrid)
 
-   *  *KDF*: HKDF SHA-384
+   *  *KDF*: HKDF-SHA384
 
    *  *AEAD*: AES256-GCM
 
@@ -372,7 +374,7 @@ Table of Contents
 
    *  *KEM*: ML-KEM-1024 + P-384 (hybrid)
 
-   *  *KDF*: HKDF SHA-384
+   *  *KDF*: HKDF-SHA384
 
    *  *AEAD*: AES256-GCM
 
@@ -390,9 +392,9 @@ Table of Contents
 
    *  *Security Level*: 128 bits
 
-   *  *KEM*: ML-KEM-768 (pure PQ)
+   *  *KEM*: ML-KEM-768 (pure-PQ)
 
-   *  *KDF*: HKDF SHA-384
+   *  *KDF*: HKDF-SHA384
 
    *  *AEAD*: AES256-GCM
 
@@ -409,9 +411,9 @@ Table of Contents
 
    *  *Security Level*: 128 bits
 
-   *  *KEM*: ML-KEM-768 (pure PQ)
+   *  *KEM*: ML-KEM-768 (pure-PQ)
 
-   *  *KDF*: HKDF SHA-384
+   *  *KDF*: HKDF-SHA384
 
    *  *AEAD*: AES256-GCM
 
@@ -428,9 +430,9 @@ Table of Contents
 
    *  *Security Level*: 192 bits
 
-   *  *KEM*: ML-KEM-1024 (pure PQ)
+   *  *KEM*: ML-KEM-1024 (pure-PQ)
 
-   *  *KDF*: HKDF SHA-384
+   *  *KDF*: HKDF-SHA384
 
    *  *AEAD*: AES256-GCM
 
@@ -440,7 +442,7 @@ Table of Contents
 
 2.9.  MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44
 
-   This is a hybrid KEM, pure PQ signature cipher suite, using an AEAD
+   This is a hybrid KEM, pure-PQ signature cipher suite, using an AEAD
    optimized for pure software implementation.
 
    *  *Cipher Suite*: 0x0020
@@ -450,51 +452,51 @@ Table of Contents
 
    *  *KEM*: ML-KEM-768 + X25519 (hybrid)
 
-   *  *KDF*: HKDF SHA-384
+   *  *KDF*: HKDF-SHA384
 
    *  *AEAD*: ChaCha20-Poly1305
 
    *  *Hash*: SHA-384
 
-   *  *Signature*: ML-DSA-44 (pure PQ)
+   *  *Signature*: ML-DSA-44 (pure-PQ)
 
 2.10.  MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65
 
-   This is a pure PQ KEM, pure PQ signature cipher suite.
+   This is a pure-PQ KEM, pure-PQ signature cipher suite.
 
    *  *Cipher Suite*: 0x0021 (MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65)
 
    *  *Security Level*: 192 bits
 
-   *  *KEM*: ML-KEM-768 (pure PQ)
+   *  *KEM*: ML-KEM-768 (pure-PQ)
 
-   *  *KDF*: HKDF SHA-384
+   *  *KDF*: HKDF-SHA384
 
    *  *AEAD*: AES256-GCM
 
    *  *Hash*: SHA-384
 
-   *  *Signature*: ML-DSA-65 (pure PQ)
+   *  *Signature*: ML-DSA-65 (pure-PQ)
 
 2.11.  MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87
 
-   This is a pure PQ KEM, pure PQ signature cipher suite with a larger
-   security margin for the pure PQ algorithms.
+   This is a pure-PQ KEM, pure-PQ signature cipher suite with a larger
+   security margin for the pure-PQ algorithms.
 
    *  *Cipher Suite*: 0x0022
       (MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87)
 
    *  *Security Level*: 192 bits
 
-   *  *KEM*: ML-KEM-1024 (pure PQ)
+   *  *KEM*: ML-KEM-1024 (pure-PQ)
 
-   *  *KDF*: HKDF SHA-384
+   *  *KDF*: HKDF-SHA384
 
    *  *AEAD*: AES256-GCM
 
    *  *Hash*: SHA-384
 
-   *  *Signature*: ML-DSA-87 (pure PQ)
+   *  *Signature*: ML-DSA-87 (pure-PQ)
 
 3.  The MLS KDF
 
@@ -578,7 +580,7 @@ Table of Contents
    The last three cipher suites also use post-quantum signature
    algorithms.
 
-7.2.  Hybrid vs. Pure PQ KEMs
+7.2.  Hybrid vs. pure-PQ KEMs
 
    Proponents of hybrid KEMs highlight that ML-KEM, lattice-based
    cryptography, and post-quantum cryptography generally are relatively
@@ -601,13 +603,13 @@ Table of Contents
    Cryptographic Forum Research Group of the Internet Research Task
    Force defined all three of the hybrid KEMs used in this
    specification.  The cipher suites with hybrid KEMs are considered
-   broadly applicable.  The pure PQ KEM cipher suites defined in this
+   broadly applicable.  The pure-PQ KEM cipher suites defined in this
    specification are broadly applicable when paired with a traditional
    cipher suite using the Amortized PQ MLS Combiner
    [I-D.ietf-mls-combiner].  They are also specifically applicable
    whenever the risk of a hybrid implementation failure is deemed more
    likely or more serious than a break of the underlying cryptography;
-   or when the deployment is required to use pure PQ KEMs, for example
+   or when the deployment is required to use pure-PQ KEMs, for example
    when following [CNSA2.0].
 
 7.3.  Randomness
@@ -622,8 +624,10 @@ Table of Contents
    AEADs used in the cipher suites defined in this document are not
    secure in case of nonce reuse.
 
-   Keys generated for KEMs and signature algorithms, and the seeds used
-   to generate ML-DSA signatures also need the same level of randomness.
+   The same level of randomness is necessary for key generation for all
+   KEMs and signature algorithms mentioned in this document, and for
+   randomized signature generation, especially P-256 and P-384
+   signatures, unless deterministically generated per [RFC6979].
 
    One way for applications to mitigate the impacts of bad ephemeral
    randomness is to combine ephemeral randomness with a local long-term
@@ -759,6 +763,16 @@ Table of Contents
               Draft, draft-ietf-mls-partial-02, 7 May 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-mls-
               partial-02>.
+
+   [RFC6979]  Pornin, T., "Deterministic Usage of the Digital Signature
+              Algorithm (DSA) and Elliptic Curve Digital Signature
+              Algorithm (ECDSA)", RFC 6979, DOI 10.17487/RFC6979, August
+              2013, <https://www.rfc-editor.org/rfc/rfc6979>.
+
+   [RFC8937]  Cremers, C., Garratt, L., Smyshlyaev, S., Sullivan, N.,
+              and C. Wood, "Randomness Improvements for Security
+              Protocols", RFC 8937, DOI 10.17487/RFC8937, October 2020,
+              <https://www.rfc-editor.org/rfc/rfc8937>.
 
    [SIDH-attack]
               Castryck, W. and T. Decru, "An efficient key recovery
