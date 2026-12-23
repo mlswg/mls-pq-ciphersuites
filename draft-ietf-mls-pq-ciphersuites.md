@@ -117,8 +117,8 @@ Following the pattern of base MLS, this specification defines several variations
 
 While many deployments prefer hybrid KEMs, pure-PQ KEM cipher suites are preferred by some MLS deployments for use with the Amortized PQ MLS Combiner {{?I-D.ietf-mls-combiner}}, or to align with recommendations from the US government's Commercial National Security Algorithm Suite 2.0 {{CNSA2.0}}.
 
-Some parts of the community wish to support the 128-bit security level with the same Authenticated Encryption with Associated Data (AEAD) {{!RFC5116}} algorithms and hash function as used in the default cipher suite registered in {{!RFC9420}}: (AES128 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-256 {{SHS}}); while other parts of the community would like to transition immediately to AES256 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-384 {{SHS}} as additional symmetric security margin at low cost.
-Therefore the hybrid KEM, traditional signature cipher suites at the 128-bit security level (X25519/Ed25519 and P-256), are each registered once with AES128 GCM and SHA-256, and once with AES256 GCM and SHA-384.
+Some parts of the community wish to support the 128-bit security level with the same Authenticated Encryption with Associated Data (AEAD) {{!RFC5116}} algorithms and hash function as used in the default cipher suite registered in {{!RFC9420}} (AES128 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-256 {{SHS}}); while other parts of the community would like to transition immediately to AES256 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-384 {{SHS}} as additional symmetric security margin at low cost.
+Therefore the hybrid KEM, traditional signature cipher suites at the 128-bit security level (X25519/Ed25519 and P-256) are each registered once with AES128 GCM and SHA-256, and once with AES256 GCM and SHA-384.
 
 The hybrid KEM, PQ signature cipher suite uses the same hybrid KEM as the first cipher suite, the ChaCha20-Poly1305 {{!RFC8439}} AEAD algorithm, HMAC with SHA-384, and the pure-PQ signature algorithm ML-DSA-44.
 ChaCha20-Poly1305 was chosen for acceptable performance when implemented entirely in software.
@@ -334,9 +334,9 @@ For the cipher suites using ML-DSA, the `SignaturePublicKey` ({{Section 5.1.1 of
 
 # Migrating Cipher Suites
 
-This specification does not modify the Mandatory-To-Implement (MTI) cipher suite (0x0001), which uses X25519 for key exchange, AES-128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures ({{Section 17.1 of RFC9420}}).
+This specification does not modify the Mandatory-To-Implement (MTI) cipher suite (0x0001), which uses X25519 for key exchange, AES-128-GCM for HPKE, HKDF-SHA256, and Ed25519 for signatures ({{Section 17.1 of RFC9420}}).
 
-The ReInit mechanism ({{Section 11.2 of !RFC9420}}) was designed to make it relatively straightforward to migrate an existing MLS group to another the cipher suite.
+The ReInit mechanism ({{Section 11.2 of !RFC9420}}) was designed to make it relatively straightforward to migrate an existing MLS group to another cipher suite.
 This mechanism relies on the `capabilities.cipher_suites` advertisements in the LeafNodes of each client.
 
 Because of the variety of different applications using MLS and their different needs, interoperability is likely to be managed on a per-application basis.
@@ -377,9 +377,9 @@ They are also specifically applicable whenever the risk of a hybrid implementati
 
 ## Randomness
 
-The MLS protocol, and the cipher suites defined in this document require a cryptographically secure pseudorandom number generator.
+The MLS protocol and the cipher suites defined in this document require a cryptographically secure pseudorandom number generator.
 If the randomness used for KEM encapsulation is low entropy or compromised because of a broken or subverted random number generator, the confidentiality guarantees of HPKE degrade significantly.
-Such a situation could also lead to the reuse of the same KEM shared secret and thus to the reuse of same key-nonce pairs for the AEAD.
+Such a situation could also lead to the reuse of the same KEM shared secret and thus to the reuse of the same key-nonce pairs for the AEAD.
 The AEADs used in the cipher suites defined in this document are not secure in case of nonce reuse.
 
 The same level of randomness is necessary for key generation for all KEMs and signature algorithms mentioned in this document, and for randomized signature generation, especially P-256 and P-384 signatures, unless deterministically generated per {{?RFC6979}}.
