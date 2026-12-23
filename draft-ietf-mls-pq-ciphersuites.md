@@ -103,6 +103,7 @@ Both ML-KEM and ML-DSA were standardized through a process managed by the United
 | 0x0015 | MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519       |  Y  | RFCXXXX |
 | 0x0016 | MLS_128_MLKEM768_AES256GCM_SHA384_P256          |  Y  | RFCXXXX |
 | 0x0017 | MLS_192_MLKEM1024_AES256GCM_SHA384_P384         |  Y  | RFCXXXX |
+| 0x0018 | MLS_256_MLKEM1024P521_AES256GCM_SHA512_P521     |  Y  | RFCXXXX |
 | 0x0020 | MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44 | Y | RFCXXXX |
 | 0x0021 | MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65       |  Y  | RFCXXXX |
 | 0x0022 | MLS_192_MLKEM1024_AES256GCM_SHA384_MLDSA87      |  Y  | RFCXXXX |
@@ -119,6 +120,9 @@ While many deployments prefer hybrid KEMs, pure-PQ KEM cipher suites are preferr
 
 Some parts of the community wish to support the 128-bit security level with the same Authenticated Encryption with Associated Data (AEAD) {{!RFC5116}} algorithms and hash function as used in the default cipher suite registered in {{!RFC9420}}: (AES128 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-256 {{SHS}}); while other parts of the community would like to transition immediately to AES256 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-384 {{SHS}} as additional symmetric security margin at low cost.
 Therefore the hybrid KEM, traditional signature cipher suites at the 128-bit security level (X25519/Ed25519 and P-256), are each registered once with AES128 GCM and SHA-256, and once with AES256 GCM and SHA-384.
+
+The hybrid KEM, traditional signature cipher suite at the 256-bit security level (P-521) uses the same AEAD algorithm and hash function as the corresponding cipher suite registered in {{!RFC9420}} (0x0005): AES256 GCM {{GCM}}, and HMAC {{!RFC2104}} with SHA-512 {{SHS}}.
+This allows deployments that use cipher suite 0x0005 to gain post-quantum confidentiality while keeping all other algorithms unchanged.
 
 The hybrid KEM, PQ signature cipher suite uses the same hybrid KEM as the first cipher suite, the ChaCha20-Poly1305 {{!RFC8439}} AEAD algorithm, HMAC with SHA-384, and the pure-PQ signature algorithm ML-DSA-44.
 ChaCha20-Poly1305 was chosen for acceptable performance when implemented entirely in software.
@@ -137,7 +141,7 @@ For a group of 1000 clients (a number frequently encountered in instant messagin
 Using cipher suite 0x0021 (which uses the ML-KEM-768 KEM and ML-DSA-65 for signatures), adds over 6MB to the ratchet tree compared to the MTI cipher suite.
 A group of 50000 clients using cipher suite 0x0021 would require an additional 300MB for its ratchet tree.
 
-While not negligible, the slightly larger size of MLS messages caused by migrating from AES-128-GCM to AES-256-GCM or from SHA-256 to SHA-384 is insignificant compared to the size increases from traditional to PQ or hybrid KEMs or from traditional to PQ signatures.
+While not negligible, the slightly larger size of MLS messages caused by migrating from AES-128-GCM to AES-256-GCM or from SHA-256 to SHA-384 or to SHA-512 is insignificant compared to the size increases from traditional to PQ or hybrid KEMs or from traditional to PQ signatures.
 
 The performance of ML-KEM and ML-DSA is comparable to the performance of traditional KEMs and signature algorithms.
 It is unlikely to be a substantial barrier to deployment.
@@ -145,7 +149,7 @@ It is unlikely to be a substantial barrier to deployment.
 
 # Post-quantum KEM Cipher Suites
 
-This specification defines the eleven new MLS cipher suites in {{cipher-suite-names}}.
+This specification defines the twelve new MLS cipher suites in {{cipher-suite-names}}.
 
 MLS makes extensive use of Hybrid Public Key Encryption (HPKE) primitives  {{!I-D.ietf-hpke-hpke}}: KEMs, Key Derivation Functions (KDF), and Authenticated Encryption with Authenticated Data (AEAD).
 The mapping of cipher suites to HPKE primitives, Hash-based Message Authentication Code (HMAC) hash functions, and TLS signature schemes values {{!RFC9846}} is as follows:
@@ -160,12 +164,14 @@ The mapping of cipher suites to HPKE primitives, Hash-based Message Authenticati
 | 0x0015 | 0x0041  | 0x0002 | 0x0002 | SHA384 | ed25519                |
 | 0x0016 | 0x0041  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp256r1_sha256 |
 | 0x0017 | 0x0042  | 0x0002 | 0x0002 | SHA384 | ecdsa_secp384r1_sha384 |
+| 0x0018 | 0x0052  | 0x0003 | 0x0002 | SHA512 | ecdsa_secp521r1_sha512 |
 | 0x0020 | 0x647a  | 0x0002 | 0x0003 | SHA384 | mldsa44                |
 | 0x0021 | 0x0041  | 0x0002 | 0x0002 | SHA384 | mldsa65                |
 | 0x0022 | 0x0042  | 0x0002 | 0x0002 | SHA384 | mldsa87                |
 {: #cipher-suite-algs title="Algorithms for new cipher suites"}
 
-The hash used for the MLS transcript hash is the one referenced in the cipher suite name. "SHA256" and "SHA384" refer to the SHA-256 and SHA-384 functions defined in {{SHS}}.
+The hash used for the MLS transcript hash is the one referenced in the cipher suite name.
+"SHA256", "SHA384", and "SHA512" refer to the SHA-256, SHA-384, and SHA-512 functions defined in {{SHS}}.
 
 The PQ/T hybrid KEMs and the pure ML-KEM HPKE integration use the KEMs defined in {{!I-D.ietf-hpke-pq}}.
 The signature scheme values for ML-DSA-44, ML-DSA-65, and ML-DSA-87 {{MLDSA}} are defined in {{!I-D.ietf-tls-mldsa}}.
@@ -275,6 +281,19 @@ This is a pure-PQ KEM, traditional signature cipher suite using the P-384 signat
 - **Signature**: P-384 (traditional)
 
 
+## MLS_256_MLKEM1024P521_AES256GCM_SHA512_P521
+
+This is the same as cipher suite 0x0005, except that the KEM is replaced with a hybrid KEM.
+
+- **Cipher Suite**: 0x0018 (MLS_256_MLKEM1024P521_AES256GCM_SHA512_P521)
+- **Security Level**: 256 bits
+- **KEM**: ML-KEM-1024 + P-521 (hybrid)
+- **KDF**: HKDF-SHA512
+- **AEAD**: AES256-GCM
+- **Hash**: SHA-512
+- **Signature**: P-521 (traditional)
+
+
 ## MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44
 
 This is a hybrid KEM, pure-PQ signature cipher suite, using an AEAD optimized for pure software implementation.
@@ -318,12 +337,12 @@ This is a pure-PQ KEM, pure-PQ signature cipher suite with a larger security mar
 # The MLS KDF
 
 ML-KEM uses the SHAKE and SHA-3 algorithms {{FIPS202}} internally (see Section 4.1 of {{MLKEM}}).
-Likewise the three hybrid KEMs {{!I-D.irtf-cfrg-concrete-hybrid-kems}} used in this specification use SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a KDF inside the hybrid combiner.
+Likewise the four hybrid KEMs {{!I-D.irtf-cfrg-concrete-hybrid-kems}} used in this specification use SHAKE as a Pseudo-Random Generator (PRG) and SHA-3 as a KDF inside the hybrid combiner.
 
 Separately from those KEM internals, MLS selects an HPKE KDF for the cipher suite itself.
 {{Section 4.2 of !I-D.ietf-hpke-hpke}} defines two kinds of HPKE KDFs: two-stage KDFs (such as HKDF), which expose separate `Extract` and `Expand` functions, and one-stage KDFs (such as the SHAKE and TurboSHAKE KDFs in {{Section 5 of !I-D.ietf-hpke-pq}}), which expose only a single `Derive` function.
 Because MLS 1.0 calls `Extract` and `Expand` directly across the ratchet tree {{Section 7.4 of RFC9420}}, the key schedule {{Section 8 of RFC9420}} (for example, to mix commit secrets and pre-shared keys), and the secret tree {{Section 9 of RFC9420}}, it requires a two-stage KDF and cannot use a one-stage KDF without extensive changes to MLS.
-For that reason, all cipher suites in this document use the two-stage HKDF algorithms `HKDF-SHA256` or `HKDF-SHA384` as the KDF referenced in {{cipher-suite-algs}}.
+For that reason, all cipher suites in this document use the two-stage HKDF algorithms `HKDF-SHA256`, `HKDF-SHA384`, or `HKDF-SHA512` as the KDF referenced in {{cipher-suite-algs}}.
 
 
 # ML-DSA with MLS
@@ -353,7 +372,9 @@ This specification requests that IANA add the entries in {{cipher-suite-names}} 
 
 ## Traditional vs. PQ signatures
 
-The first eight cipher suites defined in this specification combine a post-quantum (or PQ/T hybrid) KEM with a traditional signature algorithm. As such, they are designed to provide confidentiality against quantum and classical attacks, but provide authenticity against classical attacks only.  Thus, these cipher suites do not provide full post-quantum security, only post-quantum confidentiality.
+The first nine cipher suites defined in this specification combine a post-quantum (or PQ/T hybrid) KEM with a traditional signature algorithm.
+As such, they are designed to provide confidentiality against quantum and classical attacks, but provide authenticity against classical attacks only.
+Thus, these cipher suites do not provide full post-quantum security, only post-quantum confidentiality.
 That post-quantum confidentiality holds only against passive attackers, such as those mounting "harvest now, decrypt later" attacks.
 An attacker able to forge the traditional signatures, or the credentials that bind the signature keys to identities, can inject KeyPackages or group operations and thereby compromise the confidentiality of later epochs.
 
@@ -370,7 +391,7 @@ They point out that hybrid algorithms are inherently complicated and that implem
 For example, this is the position taken by the United States federal government {{CNSA2.0}}.
 
 The MLS Working Group does not take a position on this matter.
-The Cryptographic Forum Research Group of the Internet Research Task Force defined all three of the hybrid KEMs used in this specification.
+The Cryptographic Forum Research Group of the Internet Research Task Force defined all four of the hybrid KEMs used in this specification.
 The cipher suites with hybrid KEMs are considered broadly applicable.
 The pure-PQ KEM cipher suites defined in this specification are broadly applicable when paired with a traditional cipher suite using the Amortized PQ MLS Combiner {{?I-D.ietf-mls-combiner}}.
 They are also specifically applicable whenever the risk of a hybrid implementation failure is deemed more likely or more serious than a break of the underlying cryptography; or when the deployment is required to use pure-PQ KEMs, for example when following {{CNSA2.0}}.
